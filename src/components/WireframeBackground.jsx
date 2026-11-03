@@ -13,6 +13,36 @@ export default function WireframeBackground() {
     let width = (canvas.width = window.innerWidth);
     let height = (canvas.height = window.innerHeight);
 
+    // Compute the canvas-pixel centre of the right column in the hero grid.
+    // This mirrors the CSS layout: max-w-7xl (1280px) centred with responsive
+    // side padding (px-4/px-6/px-8), split into two equal columns (gap-8).
+    // On large screens: right-col centre = containerLeft + colW + gap + colW/2
+    // On smaller screens: fallback to a centred position offset to the right.
+    const getSolarCenter = () => {
+      const maxContainerW = 1280; // Tailwind max-w-7xl
+      // Responsive side padding matching HeroSection: px-4 / sm:px-6 / lg:px-8
+      const sidePadding = width < 640 ? 16 : width < 1024 ? 24 : 32;
+      const containerW = Math.min(width - sidePadding * 2, maxContainerW);
+      const containerLeft = (width - containerW) / 2;
+
+      if (width >= 1024) {
+        // lg: two-column grid — right column midpoint
+        const gap = 32; // gap-8 = 2rem = 32px at default zoom
+        const colW = (containerW - gap) / 2;
+        const rightColLeft = containerLeft + colW + gap;
+        return {
+          x: rightColLeft + colW / 2,
+          y: height / 2
+        };
+      }
+      // Below lg breakpoint: single column, solar system centred in viewport
+      // with a slight right offset so it doesn't fully obscure the text
+      return {
+        x: width * 0.68,
+        y: height * 0.45
+      };
+    };
+
     const handleResize = () => {
       width = canvas.width = window.innerWidth;
       height = canvas.height = window.innerHeight;
@@ -195,11 +225,8 @@ export default function WireframeBackground() {
       // CAPPED ZOOM SCALE (Max 1.8x)
       const zoomFactor = 1.0 + scrollRatio * 2;
 
-      const rightColumnX = width > 768 ? width * 0.78 : width * 0.72;
-      const systemCenter = {
-        x: rightColumnX,
-        y: height / 2
-      };
+      // Use layout-aware centre so the solar system tracks the CSS grid's right column
+      const systemCenter = getSolarCenter();
 
       // --- 1. Ambient Stardust ---
       stardustRot += 0.0006;
