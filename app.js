@@ -863,7 +863,7 @@ function WireframeBackground() {
         const handleScroll = () => {
             targetScroll = window.scrollY;
         };
-        window.addEventListener('scroll', handleScroll);
+        window.addEventListener('scroll', handleScroll, { passive: true });
         // Direct Mouse Tilt Easing
         let rotX = 0.65;
         let rotY = -0.3;
@@ -987,7 +987,9 @@ function WireframeBackground() {
             // Smooth Scroll Interpolation
             currentScroll += (targetScroll - currentScroll) * 0.08;
             // Extended Fade Range (fades out later over 1.25x viewport height)
-            const maxScrollDist = Math.max(1, height * 1.25);
+            // On phones the content scrolls over the canvas, so fade it out sooner
+            const isNarrow = width < 1024;
+            const maxScrollDist = Math.max(1, height * (isNarrow ? 0.6 : 1.25));
             const scrollRatio = Math.min(currentScroll / maxScrollDist, 1.0);
             const fadeOpacity = Math.max(0, 1.0 - scrollRatio);
             // STRICT SCROLL CULLING: When scrolled past fade distance, clear canvas & stop processing to save 100% CPU!
@@ -1002,7 +1004,7 @@ function WireframeBackground() {
             sunPulseAngle += 0.03;
             const sunPulseScale = 1 + Math.sin(sunPulseAngle) * 0.05;
             // CAPPED ZOOM SCALE (Max 1.8x)
-            const zoomFactor = 1.0 + scrollRatio * 2;
+            const zoomFactor = 1.0 + scrollRatio * (isNarrow ? 0.6 : 2);
             // Use layout-aware centre so the solar system tracks the CSS grid's right column
             const systemCenter = getSolarCenter();
             // --- 1. Ambient Stardust ---
@@ -1311,7 +1313,7 @@ function Navbar({ activeView, onNavigate, onOpenTerminal }) {
                 react_1.default.createElement("button", { onClick: () => onNavigate('contact'), className: "text-xs font-semibold px-3.5 py-1.5 rounded-lg bg-white hover:bg-zinc-200 text-black shadow-sm transition-all" }, "Contact")),
             react_1.default.createElement("div", { className: "flex items-center gap-2 md:hidden" },
                 react_1.default.createElement("button", { onClick: () => setMobileMenuOpen(!mobileMenuOpen), "aria-label": mobileMenuOpen ? 'Close menu' : 'Open menu', "aria-expanded": mobileMenuOpen, className: "p-2 text-zinc-400 hover:text-white bg-zinc-900 rounded-lg border border-zinc-800" }, mobileMenuOpen ? react_1.default.createElement(lucide_react_1.X, { className: "w-5 h-5" }) : react_1.default.createElement(lucide_react_1.Menu, { className: "w-5 h-5" })))),
-        mobileMenuOpen && (react_1.default.createElement("div", { className: "md:hidden glass-panel border-b border-zinc-800 px-4 pt-3 pb-6 mt-3 space-y-2 text-left bg-[#0a0a0a]" }, navLinks.map((link) => (react_1.default.createElement("button", { key: link.view, onClick: () => {
+        mobileMenuOpen && (react_1.default.createElement("nav", { className: "md:hidden border-y border-zinc-800 px-4 pt-3 pb-5 mt-3 space-y-1 text-left bg-[#0a0a0a]/95 backdrop-blur-md shadow-2xl" }, navLinks.map((link) => (react_1.default.createElement("button", { key: link.view, onClick: () => {
                 onNavigate(link.view);
                 setMobileMenuOpen(false);
             }, className: `block w-full text-left px-3 py-2.5 text-sm font-medium rounded-md ${activeView === link.view ? 'bg-zinc-900 text-white' : 'text-zinc-300 hover:text-white hover:bg-zinc-900'}` }, link.name)))))));
@@ -2840,9 +2842,9 @@ const lucide_react_1 = require("lucide-react");
 const portfolioData_1 = require("../data/portfolioData");
 function ProjectsSection({ onSelectProject }) {
     const projects = portfolioData_1.portfolioData.projects;
-    return (react_1.default.createElement("section", { className: "py-20 relative" },
+    return (react_1.default.createElement("section", { className: "py-14 sm:py-20 relative" },
         react_1.default.createElement("div", { className: "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" },
-            react_1.default.createElement("div", { className: "mb-10" },
+            react_1.default.createElement("div", { className: "mb-8 sm:mb-10" },
                 react_1.default.createElement("div", { className: "space-y-2 text-left" },
                     react_1.default.createElement("div", { className: "inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-zinc-400" },
                         react_1.default.createElement(lucide_react_1.CodeXml, { className: "w-3.5 h-3.5 text-white" }),
@@ -2855,12 +2857,12 @@ function ProjectsSection({ onSelectProject }) {
                         onSelectProject(project);
                     }
                 }, className: "glass-panel rounded-xl overflow-hidden flex flex-col justify-between group border border-zinc-800 bg-zinc-950/40 text-left cursor-pointer transition-colors hover:border-zinc-700" },
-                react_1.default.createElement("div", { className: "relative h-56 overflow-hidden bg-zinc-900" },
+                react_1.default.createElement("div", { className: "relative h-44 sm:h-56 overflow-hidden bg-zinc-900" },
                     react_1.default.createElement("img", { src: project.image, alt: `${project.title} preview`, loading: "lazy", decoding: "async", className: "w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity duration-300" }),
-                    react_1.default.createElement("div", { className: "absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-transparent to-transparent opacity-90" }),
-                    react_1.default.createElement("span", { className: "absolute top-4 left-4 text-[11px] font-mono font-semibold px-3 py-1 rounded-md bg-[#0a0a0a]/90 backdrop-blur-md text-zinc-300 border border-zinc-800" }, project.category)),
-                react_1.default.createElement("div", { className: "p-6 space-y-4 flex-1 flex flex-col justify-between" },
+                    react_1.default.createElement("div", { className: "absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-transparent to-transparent opacity-90" })),
+                react_1.default.createElement("div", { className: "p-5 sm:p-6 space-y-4 flex-1 flex flex-col justify-between" },
                     react_1.default.createElement("div", { className: "space-y-2" },
+                        react_1.default.createElement("span", { className: "block text-[11px] font-mono uppercase tracking-wider text-zinc-500" }, project.category),
                         react_1.default.createElement("h3", { className: "text-xl font-bold text-white group-hover:text-zinc-200 transition-colors flex items-center justify-between" },
                             react_1.default.createElement("span", null, project.title),
                             react_1.default.createElement(lucide_react_1.ArrowUpRight, { className: "w-5 h-5 opacity-0 group-hover:opacity-100 transition-opacity text-white" })),
@@ -2891,16 +2893,16 @@ const react_1 = __importDefault(require("react"));
 const lucide_react_1 = require("lucide-react");
 const portfolioData_1 = require("../data/portfolioData");
 function HighlightsFocusSection() {
-    return (react_1.default.createElement("section", { className: "py-10 relative text-left" },
+    return (react_1.default.createElement("section", { className: "py-4 sm:py-10 relative text-left" },
         react_1.default.createElement("div", { className: "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" },
-            react_1.default.createElement("div", { className: "glass-panel p-6 sm:p-8 rounded-xl border border-zinc-800 bg-zinc-950/80 space-y-6" },
-                react_1.default.createElement("div", { className: "flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-zinc-800 pb-4" },
+            react_1.default.createElement("div", { className: "glass-panel p-5 sm:p-8 rounded-xl border border-zinc-800 bg-zinc-950/80 space-y-5 sm:space-y-6" },
+                react_1.default.createElement("div", { className: "flex flex-wrap items-center justify-between gap-3 border-b border-zinc-800 pb-4" },
                     react_1.default.createElement("div", null,
-                        react_1.default.createElement("h3", { className: "text-xl font-bold text-white" }, "What I'm building now")),
+                        react_1.default.createElement("h3", { className: "text-lg sm:text-xl font-bold text-white" }, "What I'm building now")),
                     react_1.default.createElement("span", { className: "inline-flex items-center gap-2 text-xs font-mono text-zinc-300 bg-zinc-900 px-3 py-1 rounded-full border border-zinc-800 self-start sm:self-auto" },
                         react_1.default.createElement("span", { className: "w-1.5 h-1.5 rounded-full bg-emerald-400" }),
                         "In progress")),
-                react_1.default.createElement("div", { className: "bg-zinc-900/60 p-5 rounded-lg border border-zinc-800 flex items-start gap-3.5" },
+                react_1.default.createElement("div", { className: "bg-zinc-900/60 p-4 sm:p-5 rounded-lg border border-zinc-800 flex items-start gap-3.5" },
                     react_1.default.createElement(lucide_react_1.Wrench, { className: "w-5 h-5 text-white mt-0.5 flex-shrink-0" }),
                     react_1.default.createElement("div", { className: "space-y-1" },
                         react_1.default.createElement("h4", { className: "text-sm font-bold text-white" }, "TempoRun: step counting and automatic stride calibration"),
@@ -2919,19 +2921,19 @@ const react_1 = __importDefault(require("react"));
 const lucide_react_1 = require("lucide-react");
 const portfolioData_1 = require("../data/portfolioData");
 function ExperienceTimeline() {
-    return (react_1.default.createElement("section", { className: "py-16 relative text-left" },
-        react_1.default.createElement("div", { className: "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8" },
+    return (react_1.default.createElement("section", { className: "py-12 sm:py-16 relative text-left" },
+        react_1.default.createElement("div", { className: "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-8" },
             react_1.default.createElement("div", { className: "space-y-2" },
                 react_1.default.createElement("div", { className: "inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-zinc-400" },
                     react_1.default.createElement(lucide_react_1.Briefcase, { className: "w-3.5 h-3.5 text-white" }),
                     react_1.default.createElement("span", null, "Practical Experience")),
                 react_1.default.createElement("h2", { className: "text-2xl sm:text-4xl font-extrabold text-white tracking-tight" }, "Experience & Hackathons")),
-            react_1.default.createElement("div", { className: "grid grid-cols-1 gap-6" }, portfolioData_1.portfolioData.experience.map((exp, idx) => (react_1.default.createElement("div", { key: idx, className: "glass-panel p-6 sm:p-8 rounded-xl border border-zinc-800 bg-zinc-950/60 space-y-4" },
+            react_1.default.createElement("div", { className: "grid grid-cols-1 gap-4 sm:gap-6" }, portfolioData_1.portfolioData.experience.map((exp, idx) => (react_1.default.createElement("div", { key: idx, className: "glass-panel p-5 sm:p-8 rounded-xl border border-zinc-800 bg-zinc-950/60 space-y-4" },
                 react_1.default.createElement("div", { className: "flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-zinc-800 pb-4" },
                     react_1.default.createElement("div", null,
-                        react_1.default.createElement("h3", { className: "text-xl font-bold text-white" }, exp.role),
-                        react_1.default.createElement("div", { className: "flex items-center gap-2 text-sm text-zinc-300 font-medium mt-1" },
-                            react_1.default.createElement(lucide_react_1.Building2, { className: "w-4 h-4 text-zinc-400" }),
+                        react_1.default.createElement("h3", { className: "text-lg sm:text-xl font-bold text-white leading-snug" }, exp.role),
+                        react_1.default.createElement("div", { className: "flex items-start gap-2 text-sm text-zinc-300 font-medium mt-1" },
+                            react_1.default.createElement(lucide_react_1.Building2, { className: "w-4 h-4 text-zinc-400 mt-0.5 flex-shrink-0" }),
                             react_1.default.createElement("span", null, exp.institution))),
                     react_1.default.createElement("div", { className: "inline-flex items-center gap-1.5 text-xs font-mono text-zinc-300 bg-zinc-900 px-3 py-1.5 rounded-lg border border-zinc-800 self-start sm:self-auto" },
                         react_1.default.createElement(lucide_react_1.Calendar, { className: "w-3.5 h-3.5 text-white" }),
@@ -2951,20 +2953,20 @@ const react_1 = __importDefault(require("react"));
 const lucide_react_1 = require("lucide-react");
 const portfolioData_1 = require("../data/portfolioData");
 function EducationSection() {
-    return (react_1.default.createElement("section", { className: "py-16 relative text-left" },
-        react_1.default.createElement("div", { className: "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8" },
+    return (react_1.default.createElement("section", { className: "py-12 sm:py-16 relative text-left" },
+        react_1.default.createElement("div", { className: "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-8" },
             react_1.default.createElement("div", { className: "flex flex-col md:flex-row md:items-end justify-between gap-4" },
                 react_1.default.createElement("div", { className: "space-y-2" },
                     react_1.default.createElement("div", { className: "inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-zinc-400" },
                         react_1.default.createElement(lucide_react_1.Award, { className: "w-3.5 h-3.5 text-white" }),
                         react_1.default.createElement("span", null, "Academic Foundation")),
                     react_1.default.createElement("h2", { className: "text-2xl sm:text-4xl font-extrabold text-white tracking-tight" }, "Education & Academics"))),
-            react_1.default.createElement("div", { className: "grid grid-cols-1 gap-6" }, portfolioData_1.portfolioData.education.map((edu, idx) => (react_1.default.createElement("div", { key: idx, className: "glass-panel p-6 sm:p-8 rounded-xl border border-zinc-800 bg-zinc-950/60 space-y-4" },
+            react_1.default.createElement("div", { className: "grid grid-cols-1 gap-4 sm:gap-6" }, portfolioData_1.portfolioData.education.map((edu, idx) => (react_1.default.createElement("div", { key: idx, className: "glass-panel p-5 sm:p-8 rounded-xl border border-zinc-800 bg-zinc-950/60 space-y-4" },
                 react_1.default.createElement("div", { className: "flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-zinc-800 pb-4" },
                     react_1.default.createElement("div", null,
-                        react_1.default.createElement("h3", { className: "text-xl font-bold text-white" }, edu.degree),
-                        react_1.default.createElement("div", { className: "flex items-center gap-2 text-sm text-zinc-300 font-medium mt-1" },
-                            react_1.default.createElement(lucide_react_1.Building2, { className: "w-4 h-4 text-zinc-400" }),
+                        react_1.default.createElement("h3", { className: "text-lg sm:text-xl font-bold text-white leading-snug" }, edu.degree),
+                        react_1.default.createElement("div", { className: "flex items-start gap-2 text-sm text-zinc-300 font-medium mt-1" },
+                            react_1.default.createElement(lucide_react_1.Building2, { className: "w-4 h-4 text-zinc-400 mt-0.5 flex-shrink-0" }),
                             react_1.default.createElement("span", null, edu.institution))),
                     react_1.default.createElement("div", { className: "inline-flex items-center gap-1.5 text-xs font-mono text-zinc-300 bg-zinc-900 px-3 py-1.5 rounded-lg border border-zinc-800 self-start sm:self-auto" },
                         react_1.default.createElement(lucide_react_1.Calendar, { className: "w-3.5 h-3.5 text-white" }),
@@ -2992,17 +2994,17 @@ function SkillsView() {
         { title: 'Embedded & Hardware', list: skills.embedded, icon: lucide_react_1.Cpu },
         { title: 'Engineering Tools', list: skills.tools, icon: lucide_react_1.Wrench },
     ];
-    return (react_1.default.createElement("section", { className: "py-16 relative text-left" },
-        react_1.default.createElement("div", { className: "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8" },
+    return (react_1.default.createElement("section", { className: "py-12 sm:py-16 relative text-left" },
+        react_1.default.createElement("div", { className: "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-8" },
             react_1.default.createElement("div", { className: "flex flex-col md:flex-row md:items-end justify-between gap-4" },
                 react_1.default.createElement("div", { className: "space-y-2" },
                     react_1.default.createElement("div", { className: "inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-zinc-400" },
                         react_1.default.createElement(lucide_react_1.CodeXml, { className: "w-3.5 h-3.5 text-white" }),
                         react_1.default.createElement("span", null, "Technical Capabilities")),
                     react_1.default.createElement("h2", { className: "text-2xl sm:text-4xl font-extrabold text-white tracking-tight" }, "Engineering Skill Set"))),
-            react_1.default.createElement("div", { className: "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" }, categories.map((cat, idx) => {
+            react_1.default.createElement("div", { className: "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6" }, categories.map((cat, idx) => {
                 const IconComp = cat.icon;
-                return (react_1.default.createElement("div", { key: idx, className: "glass-panel p-6 rounded-xl border border-zinc-800 bg-zinc-950/60 space-y-4" },
+                return (react_1.default.createElement("div", { key: idx, className: "glass-panel p-5 sm:p-6 rounded-xl border border-zinc-800 bg-zinc-950/60 space-y-4" },
                     react_1.default.createElement("div", { className: "flex items-center gap-3 border-b border-zinc-800 pb-3" },
                         react_1.default.createElement(IconComp, { className: "w-5 h-5 text-white" }),
                         react_1.default.createElement("h3", { className: "text-base font-bold text-white" }, cat.title)),
@@ -3080,17 +3082,17 @@ function ContactSection() {
             setFormData({ name: '', email: '', message: '' });
         }, 4000);
     };
-    return (react_1.default.createElement("section", { className: "py-20 relative text-left" },
+    return (react_1.default.createElement("section", { className: "py-14 sm:py-20 relative text-left" },
         react_1.default.createElement("div", { className: "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" },
-            react_1.default.createElement("div", { className: "grid grid-cols-1 lg:grid-cols-2 gap-12 items-start" },
-                react_1.default.createElement("div", { className: "space-y-8" },
+            react_1.default.createElement("div", { className: "grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start" },
+                react_1.default.createElement("div", { className: "space-y-6 sm:space-y-8" },
                     react_1.default.createElement("div", { className: "space-y-3" },
                         react_1.default.createElement("div", { className: "inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-zinc-400 bg-zinc-900 px-3 py-1 rounded-full border border-zinc-800" },
                             react_1.default.createElement(lucide_react_1.MessageSquare, { className: "w-3.5 h-3.5 text-white" }),
                             react_1.default.createElement("span", null, "Get In Touch")),
-                        react_1.default.createElement("h2", { className: "text-3xl sm:text-5xl font-extrabold text-white tracking-tight" }, "Let's talk"),
+                        react_1.default.createElement("h2", { className: "text-4xl sm:text-5xl font-extrabold text-white tracking-tight" }, "Let's talk"),
                         react_1.default.createElement("p", { className: "text-zinc-400 text-sm sm:text-base leading-relaxed max-w-lg" }, "Hiring for a software role, want to talk about one of these projects, or have an AI or embedded idea in mind? Email is the quickest way to reach me.")),
-                    react_1.default.createElement("div", { className: "glass-panel p-6 rounded-xl space-y-4 border border-zinc-800 bg-zinc-950/60" },
+                    react_1.default.createElement("div", { className: "glass-panel p-5 sm:p-6 rounded-xl space-y-4 border border-zinc-800 bg-zinc-950/60" },
                         react_1.default.createElement("span", { className: "text-xs font-mono text-zinc-400 uppercase tracking-wider" }, "Contact details"),
                         react_1.default.createElement("div", { className: "flex flex-wrap items-center justify-between gap-3 bg-zinc-900 p-3.5 rounded-lg border border-zinc-800" },
                             react_1.default.createElement("a", { href: `mailto:${portfolioData_1.portfolioData.personal.email}`, className: "text-sm font-mono text-zinc-200 hover:text-white break-all" }, portfolioData_1.portfolioData.personal.email),
@@ -3100,7 +3102,7 @@ function ContactSection() {
                         react_1.default.createElement("div", { className: "flex flex-wrap items-center justify-between gap-3 bg-zinc-900 p-3.5 rounded-lg border border-zinc-800" },
                             react_1.default.createElement("a", { href: `tel:${portfolioData_1.portfolioData.personal.phone.replace(/\s/g, '')}`, className: "text-sm font-mono text-zinc-200 hover:text-white" }, portfolioData_1.portfolioData.personal.phone),
                             react_1.default.createElement("span", { className: "text-xs font-mono text-zinc-400" }, "Phone / WhatsApp")))),
-                react_1.default.createElement("div", { className: "glass-panel p-6 sm:p-8 rounded-xl border border-zinc-800 bg-zinc-950/80 shadow-2xl relative" }, submitted ? (react_1.default.createElement("div", { className: "py-12 text-center space-y-4 animate-fadeIn" },
+                react_1.default.createElement("div", { className: "glass-panel p-5 sm:p-8 rounded-xl border border-zinc-800 bg-zinc-950/80 shadow-2xl relative" }, submitted ? (react_1.default.createElement("div", { className: "py-12 text-center space-y-4 animate-fadeIn" },
                     react_1.default.createElement("div", { className: "w-16 h-16 rounded-full bg-zinc-900 border border-zinc-800 text-white mx-auto flex items-center justify-center" },
                         react_1.default.createElement(lucide_react_1.Check, { className: "w-8 h-8" })),
                     react_1.default.createElement("h3", { className: "text-2xl font-bold text-white" }, "Your email is ready"),
@@ -3109,13 +3111,13 @@ function ContactSection() {
                     react_1.default.createElement("p", { className: "text-xs text-zinc-500 -mt-3" }, "This opens a pre-filled email in your mail app."),
                     react_1.default.createElement("div", null,
                         react_1.default.createElement("label", { htmlFor: "contact-name", className: "block text-xs font-mono text-zinc-400 mb-1.5" }, "Your name"),
-                        react_1.default.createElement("input", { id: "contact-name", type: "text", required: true, value: formData.name, onChange: (e) => setFormData({ ...formData, name: e.target.value }), placeholder: "Alex Morgan", className: "w-full px-4 py-3 rounded-lg glass-input text-sm" })),
+                        react_1.default.createElement("input", { id: "contact-name", type: "text", required: true, value: formData.name, onChange: (e) => setFormData({ ...formData, name: e.target.value }), placeholder: "Alex Morgan", className: "w-full px-4 py-3 rounded-lg glass-input text-base sm:text-sm" })),
                     react_1.default.createElement("div", null,
                         react_1.default.createElement("label", { htmlFor: "contact-email", className: "block text-xs font-mono text-zinc-400 mb-1.5" }, "Your email"),
-                        react_1.default.createElement("input", { id: "contact-email", type: "email", required: true, value: formData.email, onChange: (e) => setFormData({ ...formData, email: e.target.value }), placeholder: "alex@company.com", className: "w-full px-4 py-3 rounded-lg glass-input text-sm" })),
+                        react_1.default.createElement("input", { id: "contact-email", type: "email", required: true, value: formData.email, onChange: (e) => setFormData({ ...formData, email: e.target.value }), placeholder: "alex@company.com", className: "w-full px-4 py-3 rounded-lg glass-input text-base sm:text-sm" })),
                     react_1.default.createElement("div", null,
                         react_1.default.createElement("label", { htmlFor: "contact-message", className: "block text-xs font-mono text-zinc-400 mb-1.5" }, "Message"),
-                        react_1.default.createElement("textarea", { id: "contact-message", rows: 4, required: true, value: formData.message, onChange: (e) => setFormData({ ...formData, message: e.target.value }), placeholder: "What would you like to talk about?", className: "w-full px-4 py-3 rounded-lg glass-input text-sm" })),
+                        react_1.default.createElement("textarea", { id: "contact-message", rows: 4, required: true, value: formData.message, onChange: (e) => setFormData({ ...formData, message: e.target.value }), placeholder: "What would you like to talk about?", className: "w-full px-4 py-3 rounded-lg glass-input text-base sm:text-sm" })),
                     react_1.default.createElement("button", { type: "submit", className: "w-full py-3 rounded-lg bg-white hover:bg-zinc-200 text-black font-bold text-sm flex items-center justify-center gap-2 shadow-sm transition-all" },
                         react_1.default.createElement(lucide_react_1.Send, { className: "w-4 h-4" }),
                         react_1.default.createElement("span", null, "Write email")))))))));
@@ -3869,7 +3871,7 @@ const lucide_react_1 = require("lucide-react");
 function ProjectDetailView({ project, onBack }) {
     if (!project)
         return null;
-    return (react_1.default.createElement("div", { className: "py-24 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 animate-fadeIn text-left" },
+    return (react_1.default.createElement("div", { className: "pt-24 pb-16 sm:py-24 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-12 animate-fadeIn text-left" },
         react_1.default.createElement("div", null,
             react_1.default.createElement("button", { onClick: onBack, className: "inline-flex items-center gap-2 text-xs font-mono text-zinc-300 hover:text-white bg-zinc-900 px-4 py-2.5 rounded-lg border border-zinc-800 transition-all" },
                 react_1.default.createElement(lucide_react_1.ArrowLeft, { className: "w-4 h-4" }),
@@ -3879,7 +3881,7 @@ function ProjectDetailView({ project, onBack }) {
                 react_1.default.createElement(lucide_react_1.Layers, { className: "w-3.5 h-3.5 text-white" }),
                 react_1.default.createElement("span", null, project.category)),
             react_1.default.createElement("div", { className: "flex flex-col md:flex-row md:items-center justify-between gap-4" },
-                react_1.default.createElement("h1", { className: "text-3xl sm:text-5xl font-extrabold text-white tracking-tight" }, project.title),
+                react_1.default.createElement("h1", { className: "text-4xl sm:text-5xl font-extrabold text-white tracking-tight" }, project.title),
                 react_1.default.createElement("div", { className: "flex flex-wrap items-center gap-3" },
                     project.githubUrl && (react_1.default.createElement("a", { href: project.githubUrl, target: "_blank", rel: "noreferrer", className: "px-4 py-2.5 rounded-lg bg-white hover:bg-zinc-200 text-black font-semibold text-xs flex items-center gap-2 shadow-sm transition-all" },
                         react_1.default.createElement(lucide_react_1.Github, { className: "w-4 h-4" }),
@@ -3889,30 +3891,30 @@ function ProjectDetailView({ project, onBack }) {
                         react_1.default.createElement(lucide_react_1.ExternalLink, { className: "w-4 h-4 text-white" }),
                         react_1.default.createElement("span", null, "Live Demo"))))),
             react_1.default.createElement("p", { className: "text-base sm:text-lg text-zinc-300 font-sans max-w-3xl pt-1" }, project.subtitle)),
-        react_1.default.createElement("div", { className: "relative h-72 sm:h-96 rounded-xl overflow-hidden glass-panel border border-zinc-800 bg-zinc-950" },
+        react_1.default.createElement("div", { className: "relative h-52 sm:h-96 rounded-xl overflow-hidden glass-panel border border-zinc-800 bg-zinc-950" },
             react_1.default.createElement("img", { src: project.image, alt: `${project.title} preview`, className: "w-full h-full object-cover opacity-90" }),
             react_1.default.createElement("div", { className: "absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-transparent to-transparent opacity-90" })),
-        react_1.default.createElement("div", { className: "grid grid-cols-1 md:grid-cols-2 gap-6" },
-            react_1.default.createElement("div", { className: "glass-panel p-6 rounded-xl border border-zinc-800 bg-zinc-950/60 space-y-3" },
+        react_1.default.createElement("div", { className: "grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6" },
+            react_1.default.createElement("div", { className: "glass-panel p-5 sm:p-6 rounded-xl border border-zinc-800 bg-zinc-950/60 space-y-3" },
                 react_1.default.createElement("h2", { className: "text-xs font-mono text-zinc-400 uppercase tracking-widest" }, "The problem"),
                 react_1.default.createElement("p", { className: "text-sm sm:text-base text-zinc-300 leading-relaxed" }, project.problem)),
-            react_1.default.createElement("div", { className: "glass-panel p-6 rounded-xl border border-zinc-800 bg-zinc-950/60 space-y-3" },
+            react_1.default.createElement("div", { className: "glass-panel p-5 sm:p-6 rounded-xl border border-zinc-800 bg-zinc-950/60 space-y-3" },
                 react_1.default.createElement("h2", { className: "text-xs font-mono text-white uppercase tracking-widest" }, "What I built"),
                 react_1.default.createElement("p", { className: "text-sm sm:text-base text-zinc-300 leading-relaxed" }, project.solution))),
-        react_1.default.createElement("div", { className: "grid grid-cols-1 md:grid-cols-2 gap-6" },
-            react_1.default.createElement("div", { className: "glass-panel p-6 rounded-xl border border-zinc-800 bg-zinc-950/60 space-y-4" },
+        react_1.default.createElement("div", { className: "grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6" },
+            react_1.default.createElement("div", { className: "glass-panel p-5 sm:p-6 rounded-xl border border-zinc-800 bg-zinc-950/60 space-y-4" },
                 react_1.default.createElement("h2", { className: "text-xs font-mono text-zinc-400 uppercase tracking-widest flex items-center gap-2" },
                     react_1.default.createElement(lucide_react_1.Cpu, { className: "w-3.5 h-3.5 text-white" }),
                     "Tech stack"),
                 react_1.default.createElement("div", { className: "flex flex-wrap gap-2" }, project.tech.map((t) => (react_1.default.createElement("span", { key: t, className: "text-xs font-mono text-zinc-300 bg-zinc-900/80 px-3 py-1.5 rounded-lg border border-zinc-800" }, t))))),
-            react_1.default.createElement("div", { className: "glass-panel p-6 rounded-xl border border-zinc-800 bg-zinc-950/60 space-y-4" },
+            react_1.default.createElement("div", { className: "glass-panel p-5 sm:p-6 rounded-xl border border-zinc-800 bg-zinc-950/60 space-y-4" },
                 react_1.default.createElement("h2", { className: "text-xs font-mono text-zinc-400 uppercase tracking-widest" }, "Highlights"),
                 react_1.default.createElement("ul", { className: "space-y-2" }, project.metrics.map((m) => (react_1.default.createElement("li", { key: m, className: "text-sm text-zinc-300 flex items-start gap-2" },
                     react_1.default.createElement("span", { className: "mt-2 w-1 h-1 rounded-full bg-white flex-shrink-0" }),
                     react_1.default.createElement("span", null, m))))))),
         project.decisions && (react_1.default.createElement("div", { className: "space-y-4" },
             react_1.default.createElement("h2", { className: "text-xs font-mono text-zinc-400 uppercase tracking-widest" }, "Design decisions"),
-            react_1.default.createElement("div", { className: "space-y-3" }, project.decisions.map((dec, idx) => (react_1.default.createElement("div", { key: idx, className: "glass-panel p-5 rounded-xl border border-zinc-800 bg-zinc-950/40 text-sm text-zinc-300 leading-relaxed flex items-start gap-3" },
+            react_1.default.createElement("div", { className: "space-y-3" }, project.decisions.map((dec, idx) => (react_1.default.createElement("div", { key: idx, className: "glass-panel p-4 sm:p-5 rounded-xl border border-zinc-800 bg-zinc-950/40 text-sm text-zinc-300 leading-relaxed flex items-start gap-3" },
                 react_1.default.createElement(lucide_react_1.CheckCircle2, { className: "w-4 h-4 text-white mt-0.5 flex-shrink-0" }),
                 react_1.default.createElement("span", null, dec)))))))));
 }
@@ -4092,8 +4094,8 @@ function Footer() {
     const scrollToTop = () => {
         window.scrollTo({ top: 0, behavior: 'smooth' });
     };
-    return (react_1.default.createElement("footer", { className: "border-t border-zinc-800 py-12 relative bg-[#070709] text-zinc-400 text-xs font-mono" },
-        react_1.default.createElement("div", { className: "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6" },
+    return (react_1.default.createElement("footer", { className: "border-t border-zinc-800 py-8 sm:py-12 relative bg-[#070709] text-zinc-400 text-xs font-mono" },
+        react_1.default.createElement("div", { className: "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4 md:gap-6" },
             react_1.default.createElement("div", { className: "flex items-center gap-2.5 text-zinc-300" },
                 react_1.default.createElement(lucide_react_1.Code2, { className: "w-4 h-4 text-white" }),
                 react_1.default.createElement("span", null,
