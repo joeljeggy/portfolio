@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
 import ProjectsSection from './components/ProjectsSection';
-import HighlightsFocusSection from './components/HighlightsFocusSection';
 import ExperienceTimeline from './components/ExperienceTimeline';
 import SkillsView from './components/SkillsView';
 import ContactSection from './components/ContactSection';
@@ -28,16 +27,15 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-night text-ink">
+    <div className="min-h-screen bg-board text-silk">
       <Navbar onNavigate={goTo} />
       <main>
         {activeProject ? (
-          <ProjectDetailView project={activeProject} onBack={() => goTo('work')} />
+          <ProjectDetailView project={activeProject} onBack={() => goTo('work')} onOpen={openProject} />
         ) : (
           <>
-            <HeroSection />
+            <HeroSection onNavigate={goTo} />
             <ProjectsSection onSelectProject={openProject} />
-            <HighlightsFocusSection />
             <ExperienceTimeline />
             <SkillsView />
             <ContactSection />

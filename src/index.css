@@ -5,20 +5,22 @@
 @layer base {
   html { color-scheme: dark; }
   body {
-    @apply bg-night text-ink font-sans antialiased;
+    @apply bg-board text-silk font-sans antialiased;
     font-size: 17px;
     line-height: 1.6;
+    --trace: #1f5a48;
+    --pad: #e6b94f;
   }
   h1, h2, h3 { @apply font-display; }
-  ::selection { background: #f0457f; color: #070f26; }
+  ::selection { background: #e6b94f; color: #08201a; }
   [id] { scroll-margin-top: 5rem; }
-  :focus-visible { outline: 2px solid #f0457f; outline-offset: 3px; border-radius: 2px; }
-  a { text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid #e6b94f; outline-offset: 3px; border-radius: 4px; }
+  a { text-underline-offset: 4px; }
 }
 
 @layer components {
   .page { @apply max-w-page mx-auto px-5 sm:px-8; }
-  .link { @apply text-ink underline decoration-rule hover:decoration-accent transition-colors; }
+  .link { @apply text-silk underline decoration-pad/50 decoration-2 hover:decoration-pad transition-colors; }
 }
 
 @media (prefers-reduced-motion: reduce) {

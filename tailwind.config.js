@@ -4,23 +4,21 @@ export default {
   theme: {
     extend: {
       colors: {
-        night: '#070f26',
-        deep: '#0c1838',
-        ink: '#e9edf6',
-        muted: '#97a3bf',
-        rule: 'rgba(233, 237, 246, 0.12)',
-        accent: '#f0457f'
+        board: '#0c2e25',
+        deep: '#08201a',
+        raised: '#10382d',
+        trace: '#1f5a48',
+        silk: '#eef3ec',
+        muted: '#9dbcae',
+        pad: '#e6b94f'
       },
       fontFamily: {
-        display: ['"Red Hat Display"', 'system-ui', 'sans-serif'],
-        sans: ['"Red Hat Text"', 'system-ui', 'sans-serif'],
-        mono: ['"Red Hat Mono"', 'ui-monospace', 'monospace']
+        display: ['Unbounded', 'system-ui', 'sans-serif'],
+        sans: ['"IBM Plex Sans"', 'system-ui', 'sans-serif']
       },
-      maxWidth: { page: '1120px' },
-      animation: { fadeIn: 'fadeIn 0.25s ease-out both' },
-      keyframes: {
-        fadeIn: { '0%': { opacity: '0' }, '100%': { opacity: '1' } }
-      }
+      maxWidth: { page: '1180px' },
+      animation: { fadeIn: 'fadeIn 0.3s ease-out both' },
+      keyframes: { fadeIn: { '0%': { opacity: '0' }, '100%': { opacity: '1' } } }
     }
   },
   plugins: []

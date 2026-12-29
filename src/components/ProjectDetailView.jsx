@@ -1,61 +1,85 @@
 import React from 'react';
+import { portfolioData } from '../data/portfolioData';
 
-export default function ProjectDetailView({ project, onBack }) {
+export default function ProjectDetailView({ project, onBack, onOpen }) {
   if (!project) return null;
+  const others = portfolioData.projects.filter((p) => p.id !== project.id);
 
   return (
-    <article className="page pt-8 pb-16 sm:pt-12 sm:pb-24 animate-fadeIn">
-      <button onClick={onBack} className="text-[15px] text-muted hover:text-ink transition-colors py-2">
-        ← All work
+    <article className="page pt-24 sm:pt-28 pb-16 sm:pb-24 animate-fadeIn">
+      <button onClick={onBack} className="rounded-full border border-trace hover:border-pad/70 px-4 py-2 text-[15px] text-muted hover:text-silk transition-colors">
+        Back to all work
       </button>
 
-      <header className="mt-6 max-w-[62ch]">
-        <p className="text-muted">{project.category}</p>
-        <h1 className="mt-1 font-display font-extrabold text-[40px] sm:text-[56px] leading-[1.04] tracking-tight text-ink">
+      <header className="mt-8 max-w-[60ch]">
+        <p className="text-pad">{project.category}</p>
+        <h1 className="mt-2 font-display font-extrabold tracking-[-0.03em] leading-[1] text-[44px] sm:text-[72px] text-silk">
           {project.title}
         </h1>
-        <p className="mt-4 text-xl leading-snug text-ink/90">{project.subtitle}</p>
-        <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[15px]">
-          {project.githubUrl && <a href={project.githubUrl} target="_blank" rel="noreferrer" className="link">Code on GitHub</a>}
-          {project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noreferrer" className="link">Live demo</a>}
+        <p className="mt-5 text-xl sm:text-2xl leading-snug text-silk/90">{project.subtitle}</p>
+        <div className="mt-7 flex flex-wrap items-center gap-3 text-[15px]">
+          {project.githubUrl && (
+            <a href={project.githubUrl} target="_blank" rel="noreferrer" className="rounded-full bg-silk text-deep font-semibold px-5 py-2 hover:bg-pad transition-colors">
+              Code on GitHub
+            </a>
+          )}
+          {project.liveUrl && (
+            <a href={project.liveUrl} target="_blank" rel="noreferrer" className="rounded-full border border-trace hover:border-pad/70 px-5 py-2 transition-colors">
+              Live demo
+            </a>
+          )}
         </div>
       </header>
 
-      <div className="mt-10 overflow-hidden rounded-md border border-rule bg-deep">
+      <div className="mt-10 overflow-hidden rounded-[28px] border border-trace/70 bg-deep">
         <img src={project.image} alt={`${project.title} screenshot`} className="w-full h-auto" />
       </div>
 
-      <div className="mt-12 space-y-10 max-w-[68ch]">
-        <section>
-          <h2 className="font-display font-bold text-2xl text-ink">The problem</h2>
-          <p className="mt-3 text-ink/90">{project.problem}</p>
-        </section>
-        <section>
-          <h2 className="font-display font-bold text-2xl text-ink">What I built</h2>
-          <p className="mt-3 text-ink/90">{project.solution}</p>
-        </section>
-        {project.decisions?.length > 0 && (
+      <div className="mt-14 grid gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,4fr)]">
+        <div className="space-y-10 max-w-[66ch]">
           <section>
-            <h2 className="font-display font-bold text-2xl text-ink">Decisions worth explaining</h2>
-            <ul className="mt-3 space-y-4">
-              {project.decisions.map((d) => {
-                const i = d.indexOf(':');
-                const head = i > 0 ? d.slice(0, i) : null;
-                const body = i > 0 ? d.slice(i + 1).trim() : d;
-                return (
-                  <li key={d} className="pl-4 border-l-2 border-rule text-ink/90">
-                    {head && <span className="font-semibold text-ink">{head}. </span>}
-                    {body.charAt(0).toUpperCase() + body.slice(1)}
-                  </li>
-                );
-              })}
-            </ul>
+            <h2 className="font-display font-bold text-2xl text-silk">The problem</h2>
+            <p className="mt-3 text-silk/85">{project.problem}</p>
           </section>
-        )}
-        <section>
-          <h2 className="font-display font-bold text-2xl text-ink">Built with</h2>
-          <p className="mt-3 font-mono text-[15px] text-muted">{project.tech.join(' · ')}</p>
-        </section>
+          <section>
+            <h2 className="font-display font-bold text-2xl text-silk">What I built</h2>
+            <p className="mt-3 text-silk/85">{project.solution}</p>
+          </section>
+          {project.decisions?.length > 0 && (
+            <section>
+              <h2 className="font-display font-bold text-2xl text-silk">Decisions worth explaining</h2>
+              <ul className="mt-4 space-y-5">
+                {project.decisions.map((d) => {
+                  const i = d.indexOf(':');
+                  const head = i > 0 ? d.slice(0, i) : null;
+                  const body = i > 0 ? d.slice(i + 1).trim() : d;
+                  return (
+                    <li key={d} className="text-silk/85">
+                      {head && <h3 className="font-sans font-semibold text-silk">{head}</h3>}
+                      <p className="mt-1">{body.charAt(0).toUpperCase() + body.slice(1)}</p>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          )}
+        </div>
+        <aside className="lg:pt-1">
+          <h2 className="font-sans font-semibold text-pad">Built with</h2>
+          <ul className="mt-3 flex flex-wrap gap-2">
+            {project.tech.map((t) => (
+              <li key={t} className="rounded-full bg-raised border border-trace/70 px-3.5 py-1.5 text-[15px] text-silk/90">{t}</li>
+            ))}
+          </ul>
+          <h2 className="mt-10 font-sans font-semibold text-pad">More work</h2>
+          <ul className="mt-3 space-y-2">
+            {others.map((o) => (
+              <li key={o.id}>
+                <button onClick={() => onOpen(o)} className="link text-left">{o.title}</button>
+              </li>
+            ))}
+          </ul>
+        </aside>
       </div>
     </article>
   );

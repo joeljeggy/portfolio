@@ -1,40 +1,37 @@
 import React from 'react';
 import { portfolioData } from '../data/portfolioData';
 
-function Row({ when, title, where, details }) {
+// A vertical trace with a via at each entry: this content is a real sequence.
+function Timeline({ items }) {
   return (
-    <li className="py-6 grid gap-1 sm:grid-cols-[180px_minmax(0,1fr)] sm:gap-10">
-      <p className="text-sm text-muted sm:pt-1">{when}</p>
-      <div>
-        <h3 className="font-display font-bold text-xl text-ink leading-snug">{title}</h3>
-        <p className="text-muted">{where}</p>
-        {details && <p className="mt-2 text-ink/90 max-w-[62ch]">{details}</p>}
-      </div>
-    </li>
+    <ol className="relative mt-8 border-l-2 border-trace ml-2">
+      {items.map((e) => (
+        <li key={e.title} className="relative pl-8 pb-10 last:pb-0">
+          <span className="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-board border-2 border-pad" aria-hidden="true" />
+          <p className="text-[15px] text-pad">{e.when}</p>
+          <h3 className="mt-1 font-display font-bold text-xl sm:text-2xl leading-snug text-silk">{e.title}</h3>
+          <p className="text-muted">{e.where}</p>
+          {e.details && <p className="mt-2 text-silk/85 max-w-[60ch]">{e.details}</p>}
+        </li>
+      ))}
+    </ol>
   );
 }
 
 export default function ExperienceTimeline() {
   const { experience, education } = portfolioData;
+  const items = [
+    ...experience.map((e) => ({ when: e.period, title: e.role, where: e.institution, details: e.details })),
+    ...education.map((e) => ({ when: e.period, title: e.degree, where: e.institution, details: e.details })),
+  ];
   return (
-    <section id="experience" className="border-t border-rule">
-      <div className="page py-14 sm:py-20 space-y-12">
+    <section id="experience" className="bg-deep">
+      <div className="page py-16 sm:py-24 grid gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)]">
         <div>
-          <h2 className="font-display font-bold text-3xl sm:text-4xl text-ink">Experience</h2>
-          <ul className="mt-4 divide-y divide-rule">
-            {experience.map((e) => (
-              <Row key={e.role} when={e.period} title={e.role} where={e.institution} details={e.details} />
-            ))}
-          </ul>
+          <h2 className="font-display font-bold text-4xl sm:text-5xl tracking-tight text-silk">Experience and education</h2>
+          <p className="mt-4 text-muted max-w-[40ch]">Hackathons, mentoring and the degree I'm finishing.</p>
         </div>
-        <div>
-          <h2 className="font-display font-bold text-3xl sm:text-4xl text-ink">Education</h2>
-          <ul className="mt-4 divide-y divide-rule">
-            {education.map((e) => (
-              <Row key={e.degree} when={e.period} title={e.degree} where={e.institution} details={e.details} />
-            ))}
-          </ul>
-        </div>
+        <Timeline items={items} />
       </div>
     </section>
   );

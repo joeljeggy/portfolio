@@ -12,17 +12,21 @@ export default function SkillsView() {
   ];
 
   return (
-    <section id="skills" className="border-t border-rule">
-      <div className="page py-14 sm:py-20">
-        <h2 className="font-display font-bold text-3xl sm:text-4xl text-ink">What I work with</h2>
-        <dl className="mt-4 divide-y divide-rule">
-          {groups.map(([label, list]) => (
-            <div key={label} className="py-5 grid gap-1 sm:grid-cols-[180px_minmax(0,1fr)] sm:gap-10">
-              <dt className="text-muted">{label}</dt>
-              <dd className="text-ink/90">{list.join(', ')}</dd>
-            </div>
-          ))}
-        </dl>
+    <section id="skills" className="page py-16 sm:py-24">
+      <h2 className="font-display font-bold text-4xl sm:text-5xl tracking-tight text-silk">What I work with</h2>
+      <div className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+        {groups.map(([label, list]) => (
+          <div key={label}>
+            <h3 className="font-sans font-semibold text-pad">{label}</h3>
+            <ul className="mt-3 flex flex-wrap gap-2">
+              {list.map((item) => (
+                <li key={item} className="rounded-full bg-raised border border-trace/70 px-3.5 py-1.5 text-[15px] text-silk/90">
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
     </section>
   );

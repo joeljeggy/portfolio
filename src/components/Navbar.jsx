@@ -1,5 +1,4 @@
 import React from 'react';
-import { portfolioData } from '../data/portfolioData';
 
 const links = [
   { name: 'Work', id: 'work' },
@@ -9,14 +8,18 @@ const links = [
 
 export default function Navbar({ onNavigate }) {
   return (
-    <header className="sticky top-0 z-40 bg-night/90 backdrop-blur border-b border-rule">
-      <div className="page flex items-center justify-between h-14 sm:h-16">
-        <button onClick={() => onNavigate('top')} className="font-display font-bold text-ink text-base">
-          {portfolioData.personal.name}
+    <header className="fixed top-3 inset-x-0 z-40 px-3">
+      <div className="mx-auto max-w-page flex items-center justify-between rounded-full bg-deep/75 backdrop-blur-md border border-trace/60 pl-5 pr-2 h-12 shadow-[0_10px_30px_-15px_rgba(0,0,0,0.6)]">
+        <button onClick={() => onNavigate('top')} className="font-display font-bold text-[15px] tracking-tight text-silk">
+          joel jeggy
         </button>
-        <nav className="flex items-center gap-5 sm:gap-7 text-[15px] text-muted">
+        <nav className="flex items-center gap-1 text-[15px]">
           {links.map((l) => (
-            <button key={l.id} onClick={() => onNavigate(l.id)} className="hover:text-ink transition-colors py-2">
+            <button
+              key={l.id}
+              onClick={() => onNavigate(l.id)}
+              className="px-3 sm:px-4 py-1.5 rounded-full text-muted hover:text-silk hover:bg-raised transition-colors"
+            >
               {l.name}
             </button>
           ))}
