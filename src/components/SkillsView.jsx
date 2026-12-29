@@ -10,20 +10,14 @@ export default function SkillsView() {
     ['Embedded', skills.embedded],
     ['Tools', skills.tools],
   ];
-
   return (
-    <section id="skills" className="page py-16 sm:py-24">
-      <h2 className="font-semibold tracking-[-0.035em] text-4xl sm:text-5xl text-silk">What I work with</h2>
-      <div className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+    <section id="skills" className="border-b border-trace">
+      <div className="grid sm:grid-cols-2 lg:grid-cols-5 divide-y sm:divide-y-0 lg:divide-x divide-trace">
         {groups.map(([label, list]) => (
-          <div key={label}>
-            <h3 className="font-medium text-[15px] text-muted">{label}</h3>
-            <ul className="mt-3 flex flex-wrap gap-2">
-              {list.map((item) => (
-                <li key={item} className="rounded-lg bg-white/[0.04] border border-white/[0.08] px-3 py-1.5 text-[14px] text-silk/90">
-                  {item}
-                </li>
-              ))}
+          <div key={label} className="p-4 sm:p-6 sm:border-b lg:border-b-0 border-trace">
+            <h3 className="font-mono text-[13px] text-muted">{label}</h3>
+            <ul className="mt-3 space-y-1 text-[17px]">
+              {list.map((item) => <li key={item}>{item}</li>)}
             </ul>
           </div>
         ))}

@@ -1,30 +1,41 @@
 import React from 'react';
-import Aurora from './effects/Aurora';
+import SignalRidges from './effects/SignalRidges';
 import { portfolioData } from '../data/portfolioData';
+
+const ticker = ['ESP32 firmware', 'YOLOv11', 'Gemini API', 'Sentence Transformers', 'BM25', 'Flask', 'Home Assistant', 'Cloudflare Tunnels', 'Python', 'C++'];
 
 export default function HeroSection({ onNavigate }) {
   const p = portfolioData.personal;
   return (
-    <section id="top" className="relative isolate">
-      <Aurora className="-z-10" />
-      <div className="page pt-32 pb-20 sm:pt-44 sm:pb-28 text-center flex flex-col items-center">
-        <p className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] backdrop-blur px-3.5 py-1.5 text-[14px] text-muted">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#34d399]" aria-hidden="true" />
-          Final-year CS student in Kerala
-        </p>
-        <h1 className="mt-7 pb-[0.12em] font-semibold tracking-[-0.045em] leading-[0.95] text-[56px] sm:text-[96px] lg:text-[120px] bg-gradient-to-b from-white via-white to-white/55 bg-clip-text text-transparent">
-          Joel Jeggy
-        </h1>
-        <p className="mt-6 text-xl sm:text-2xl leading-snug text-silk/85 max-w-[34ch]">
-          I write software for <span className="font-serif italic text-[1.15em] text-silk">small devices</span> and <span className="font-serif italic text-[1.15em] text-silk">large models</span>.
-        </p>
-        <p className="mt-4 text-muted max-w-[56ch]">
-          ESP32 firmware, computer vision pipelines and memory systems for multi-agent LLMs. Studying Computer Science at Mar Athanasius College of Engineering, Kothamangalam.
-        </p>
-        <div className="mt-9 flex flex-wrap justify-center items-center gap-3">
-          <button onClick={() => onNavigate('work')} className="rounded-xl bg-silk text-board font-medium px-5 py-3 hover:bg-white/90 transition-colors">See my work</button>
-          <a href={p.github} target="_blank" rel="noreferrer" className="rounded-xl border border-white/[0.12] bg-white/[0.04] hover:bg-white/[0.08] px-5 py-3 transition-colors">GitHub</a>
-          <a href={p.linkedin} target="_blank" rel="noreferrer" className="rounded-xl border border-white/[0.12] bg-white/[0.04] hover:bg-white/[0.08] px-5 py-3 transition-colors">LinkedIn</a>
+    <section id="top" className="border-b border-trace">
+      <div className="grid lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)] lg:divide-x divide-trace border-b border-trace">
+        <div className="relative h-[42vh] min-h-[260px] lg:h-[54vh] border-b lg:border-b-0 border-trace">
+          <SignalRidges />
+          <p className="hidden sm:block absolute left-4 sm:left-6 bottom-3 text-[13px] text-muted bg-board/90 px-1.5">Move your pointer across the lines</p>
+        </div>
+        <div className="flex flex-col justify-between p-5 sm:p-6 gap-8">
+          <p className="text-xl sm:text-2xl leading-snug tracking-tight">{p.lead}</p>
+          <div>
+            <p className="text-muted">{p.bio}</p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <button onClick={() => onNavigate('work')} className="bg-silk text-board px-5 py-3 font-semibold hover:bg-pad hover:text-silk transition-colors">See my work</button>
+              <a href={`mailto:${p.email}`} className="border border-trace px-5 py-3 font-semibold hover:bg-silk hover:text-board transition-colors">Email me</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <h1 className="cond font-extrabold uppercase leading-[0.8] tracking-[-0.01em] text-[21vw] lg:text-[21.6vw] px-3 sm:px-5 pt-4 pb-2 sm:pt-5 whitespace-nowrap overflow-hidden">
+        Joel Jeggy
+      </h1>
+      <div className="border-t border-trace overflow-hidden py-2.5" aria-hidden="true">
+        <div className="flex w-max animate-marquee font-mono text-[13px] text-muted">
+          {[0, 1].map((k) => (
+            <div key={k} className="flex shrink-0">
+              {ticker.map((t) => (
+                <span key={t + k} className="px-5 whitespace-nowrap"><span className="text-pad">/</span> {t}</span>
+              ))}
+            </div>
+          ))}
         </div>
       </div>
     </section>

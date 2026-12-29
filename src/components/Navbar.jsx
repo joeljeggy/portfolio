@@ -1,27 +1,31 @@
 import React from 'react';
+import LocalTime from './LocalTime';
 
 const links = [
   { name: 'Work', id: 'work' },
-  { name: 'Experience', id: 'experience' },
+  { name: 'About', id: 'experience' },
   { name: 'Contact', id: 'contact' },
 ];
 
 export default function Navbar({ onNavigate }) {
   return (
-    <header className="fixed top-0 inset-x-0 z-40 border-b border-white/[0.06] bg-board/60 backdrop-blur-xl">
-      <div className="page flex items-center justify-between h-14">
-        <button onClick={() => onNavigate('top')} className="flex items-center gap-2.5 text-[15px] font-medium text-silk">
-          <span className="grid place-items-center w-7 h-7 rounded-lg bg-silk text-board text-[13px] font-semibold">JJ</span>
-          <span className="hidden sm:inline">Joel Jeggy</span>
+    <header className="sticky top-0 z-40 bg-board border-b border-trace">
+      <div className="grid grid-cols-[auto_1fr_auto] sm:grid-cols-[minmax(0,3fr)_minmax(0,5fr)_minmax(0,4fr)] divide-x divide-trace h-12 sm:h-14 text-[14px] sm:text-[15px]">
+        <button onClick={() => onNavigate('top')} className="px-4 sm:px-6 text-left font-extrabold tracking-tight hover:bg-silk hover:text-board transition-colors">
+          JJ<span className="hidden sm:inline font-normal"> / Joel Jeggy</span>
         </button>
-        <nav className="flex items-center gap-1 text-[14px] text-muted">
+        <nav className="grid grid-cols-3 divide-x divide-trace">
           {links.map((l) => (
-            <button key={l.id} onClick={() => onNavigate(l.id)} className="px-3 py-1.5 rounded-lg hover:text-silk hover:bg-white/[0.06] transition-colors">
+            <button key={l.id} onClick={() => onNavigate(l.id)} className="hover:bg-silk hover:text-board transition-colors">
               {l.name}
             </button>
           ))}
-          <a href="mailto:joeljeggy@gmail.com" className="ml-1 sm:ml-2 px-3.5 py-1.5 rounded-lg bg-silk text-board font-medium hover:bg-white/90 transition-colors">Email</a>
         </nav>
+        <p className="hidden sm:flex items-center justify-between gap-3 px-6 text-muted">
+          <span>Aluva, Kerala</span>
+          <span className="text-silk"><LocalTime /> IST</span>
+        </p>
+        <p className="sm:hidden flex items-center px-4 text-silk text-[13px]"><LocalTime /></p>
       </div>
     </header>
   );

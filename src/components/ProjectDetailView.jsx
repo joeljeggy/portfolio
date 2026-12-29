@@ -6,32 +6,32 @@ export default function ProjectDetailView({ project, onBack, onOpen }) {
   const others = portfolioData.projects.filter((p) => p.id !== project.id);
 
   return (
-    <article className="page pt-24 sm:pt-28 pb-16 sm:pb-24 animate-fadeIn">
-      <button onClick={onBack} className="rounded-xl border border-white/[0.12] bg-white/[0.04] hover:bg-white/[0.08] px-4 py-2 text-[15px] text-muted hover:text-silk transition-colors">
+    <article className="page pt-8 sm:pt-12 pb-16 sm:pb-24 animate-fadeIn">
+      <button onClick={onBack} className="border border-trace hover:bg-silk hover:text-board px-4 py-2 text-[15px] text-muted hover:text-silk transition-colors">
         Back to all work
       </button>
 
       <header className="mt-8 max-w-[60ch]">
         <p className="text-pad">{project.category}</p>
-        <h1 className="mt-2 font-semibold tracking-[-0.045em] leading-[1] text-[44px] sm:text-[72px] text-silk">
+        <h1 className="mt-2 cond font-extrabold uppercase tracking-[-0.005em] leading-[0.88] text-[64px] sm:text-[120px] text-silk">
           {project.title}
         </h1>
         <p className="mt-5 text-xl sm:text-2xl leading-snug text-silk/90">{project.subtitle}</p>
         <div className="mt-7 flex flex-wrap items-center gap-3 text-[15px]">
           {project.githubUrl && (
-            <a href={project.githubUrl} target="_blank" rel="noreferrer" className="rounded-xl bg-silk text-board font-medium px-5 py-2.5 hover:bg-white/90 transition-colors">
+            <a href={project.githubUrl} target="_blank" rel="noreferrer" className="bg-silk text-board font-semibold px-5 py-2.5 hover:bg-pad hover:text-silk transition-colors">
               Code on GitHub
             </a>
           )}
           {project.liveUrl && (
-            <a href={project.liveUrl} target="_blank" rel="noreferrer" className="rounded-xl border border-white/[0.12] bg-white/[0.04] hover:bg-white/[0.08] px-5 py-2.5 transition-colors">
+            <a href={project.liveUrl} target="_blank" rel="noreferrer" className="border border-trace hover:bg-silk hover:text-board px-5 py-2.5 transition-colors">
               Live demo
             </a>
           )}
         </div>
       </header>
 
-      <div className="mt-10 overflow-hidden rounded-2xl border border-white/[0.08] bg-deep">
+      <div className="mt-10 overflow-hidden border border-trace bg-deep">
         <img src={project.image} alt={`${project.title} screenshot`} className="w-full h-auto" />
       </div>
 
@@ -65,13 +65,13 @@ export default function ProjectDetailView({ project, onBack, onOpen }) {
           )}
         </div>
         <aside className="lg:pt-1">
-          <h2 className="font-sans font-semibold text-pad">Built with</h2>
+          <h2 className="font-mono text-[13px] text-muted">Built with</h2>
           <ul className="mt-3 flex flex-wrap gap-2">
             {project.tech.map((t) => (
-              <li key={t} className="rounded-lg bg-white/[0.04] border border-white/[0.08] px-3 py-1.5 text-[14px] text-silk/90">{t}</li>
+              <li key={t} className="border border-trace px-3 py-1.5 text-[14px] text-silk/90">{t}</li>
             ))}
           </ul>
-          <h2 className="mt-10 font-sans font-semibold text-pad">More work</h2>
+          <h2 className="mt-10 font-mono text-[13px] text-muted">More work</h2>
           <ul className="mt-3 space-y-2">
             {others.map((o) => (
               <li key={o.id}>

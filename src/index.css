@@ -3,23 +3,25 @@
 @tailwind utilities;
 
 @layer base {
-  html { color-scheme: dark; }
+  html { color-scheme: light; }
   body {
     @apply bg-board text-silk font-sans antialiased;
     font-size: 17px;
     line-height: 1.6;
-    --trace: #27272a;
-    --pad: #c4b5fd;
+    --trace: #0e0e0e;
+    --pad: #ff4d00;
   }
   h1, h2, h3 { @apply font-display; }
-  ::selection { background: #c4b5fd; color: #09090b; }
+  ::selection { background: #ff4d00; color: #0e0e0e; }
   [id] { scroll-margin-top: 5rem; }
-  :focus-visible { outline: 2px solid #c4b5fd; outline-offset: 3px; border-radius: 4px; }
+  :focus-visible { outline: 2px solid #ff4d00; outline-offset: 3px; border-radius: 4px; }
   a { text-underline-offset: 4px; }
 }
 
 @layer components {
   .page { @apply max-w-page mx-auto px-5 sm:px-8; }
+  .cond { font-stretch: 62%; font-variation-settings: "wdth" 62; }
+  .wide { font-stretch: 112%; font-variation-settings: "wdth" 112; }
   .link { @apply text-silk underline decoration-silk/25 decoration-1 hover:decoration-silk transition-colors; }
 }
 
