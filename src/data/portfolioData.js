@@ -1,8 +1,9 @@
 export const portfolioData = {
   personal: {
     name: "Joel Jeggy",
-    title: "Software Engineer • Full-Stack, AI & Hardware",
-    bio: "Final-year Computer Science student who builds across the stack: memory systems for multi-agent LLMs, ESP32 hardware, computer vision pipelines and the web apps that tie them together.",
+    title: "Software engineer",
+    lead: "I write software for small devices and large models: ESP32 firmware, computer vision pipelines and memory systems for multi-agent LLMs.",
+    bio: "Final-year Computer Science student at Mar Athanasius College of Engineering, Kothamangalam. Based in Aluva, Kerala.",
     status: "B.Tech CSE @ MACE Kothamangalam (2023–2027)",
     location: "Aluva, Kerala, India",
     email: "joeljeggy@gmail.com",
@@ -52,7 +53,7 @@ export const portfolioData = {
   ],
 
   currentFocus: [
-    "Adding accelerometer step counting on the ESP32 so TempoRun can work out your stride length on its own, instead of using a value set by hand."
+    "Adding step counting to TempoRun, so the ESP32 can work out your stride length from an accelerometer instead of you typing it in."
   ],
 
   projects: [
@@ -229,7 +230,7 @@ export const portfolioData = {
     {
       degree: "B.Tech in Computer Science & Engineering",
       institution: "Mar Athanasius College of Engineering, Kothamangalam",
-      period: "2023 — 2027",
+      period: "2023–2027",
       details: "Current CGPA: 7.84/10 (up to 6th semester)."
     }
   ],
@@ -237,13 +238,13 @@ export const portfolioData = {
   experience: [
     {
       period: "2026",
-      role: "Vajra Hackathon Participant",
+      role: "Vajra Hackathon participant",
       institution: "ASME Spectrum 5.0",
       details: "Competed in the Vajra Hackathon at ASME Spectrum 5.0 and was shortlisted for an internship."
     },
     {
       period: "October 2025",
-      role: "Technical Mentor",
+      role: "Technical mentor",
       institution: "NASA Space Apps Challenge (MACE Kothamangalam)",
       details: "Mentored student teams competing in the international NASA Space Apps Challenge hackathon."
     }
