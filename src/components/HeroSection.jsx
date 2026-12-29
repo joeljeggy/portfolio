@@ -1,47 +1,30 @@
 import React from 'react';
-import PcbTraces from './effects/PcbTraces';
+import Aurora from './effects/Aurora';
 import { portfolioData } from '../data/portfolioData';
 
 export default function HeroSection({ onNavigate }) {
   const p = portfolioData.personal;
-  const links = [
-    { label: 'GitHub', href: p.github },
-    { label: 'LinkedIn', href: p.linkedin },
-    { label: 'LeetCode', href: p.leetcode },
-  ];
-
   return (
-    <section id="top" className="relative overflow-hidden min-h-[92svh] flex items-end">
-      <PcbTraces className="opacity-70 sm:opacity-100 [mask-image:linear-gradient(to_bottom,black_25%,transparent_55%)] sm:[mask-image:linear-gradient(to_right,transparent_8%,black_55%)]" />
-      <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-board to-transparent pointer-events-none" aria-hidden="true" />
-      <div className="page relative w-full pb-16 sm:pb-24 pt-40">
-        <h1 className="font-display font-extrabold tracking-[-0.03em] leading-[0.95] text-[60px] sm:text-[88px] lg:text-[112px] text-silk">
-          Joel<br />Jeggy
-        </h1>
-        <p className="mt-8 text-xl sm:text-2xl leading-snug text-silk max-w-[30ch]">
-          {p.lead}
+    <section id="top" className="relative isolate">
+      <Aurora className="-z-10" />
+      <div className="page pt-32 pb-20 sm:pt-44 sm:pb-28 text-center flex flex-col items-center">
+        <p className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] backdrop-blur px-3.5 py-1.5 text-[14px] text-muted">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#34d399]" aria-hidden="true" />
+          Final-year CS student in Kerala
         </p>
-        <p className="mt-4 text-muted max-w-[52ch]">{p.bio}</p>
-        <div className="mt-9 flex flex-wrap items-center gap-3">
-          <button
-            onClick={() => onNavigate('work')}
-            className="rounded-full bg-pad text-deep font-semibold px-6 py-3 hover:brightness-110 transition"
-          >
-            See my work
-          </button>
-          <a
-            href={`mailto:${p.email}`}
-            className="rounded-full border border-trace hover:border-pad/70 text-silk px-6 py-3 transition-colors"
-          >
-            Email me
-          </a>
-          <ul className="flex flex-wrap gap-x-5 gap-y-2 sm:ml-3">
-            {links.map((l) => (
-              <li key={l.label}>
-                <a href={l.href} target="_blank" rel="noreferrer" className="link text-[15px]">{l.label}</a>
-              </li>
-            ))}
-          </ul>
+        <h1 className="mt-7 pb-[0.12em] font-semibold tracking-[-0.045em] leading-[0.95] text-[56px] sm:text-[96px] lg:text-[120px] bg-gradient-to-b from-white via-white to-white/55 bg-clip-text text-transparent">
+          Joel Jeggy
+        </h1>
+        <p className="mt-6 text-xl sm:text-2xl leading-snug text-silk/85 max-w-[34ch]">
+          I write software for <span className="font-serif italic text-[1.15em] text-silk">small devices</span> and <span className="font-serif italic text-[1.15em] text-silk">large models</span>.
+        </p>
+        <p className="mt-4 text-muted max-w-[56ch]">
+          ESP32 firmware, computer vision pipelines and memory systems for multi-agent LLMs. Studying Computer Science at Mar Athanasius College of Engineering, Kothamangalam.
+        </p>
+        <div className="mt-9 flex flex-wrap justify-center items-center gap-3">
+          <button onClick={() => onNavigate('work')} className="rounded-xl bg-silk text-board font-medium px-5 py-3 hover:bg-white/90 transition-colors">See my work</button>
+          <a href={p.github} target="_blank" rel="noreferrer" className="rounded-xl border border-white/[0.12] bg-white/[0.04] hover:bg-white/[0.08] px-5 py-3 transition-colors">GitHub</a>
+          <a href={p.linkedin} target="_blank" rel="noreferrer" className="rounded-xl border border-white/[0.12] bg-white/[0.04] hover:bg-white/[0.08] px-5 py-3 transition-colors">LinkedIn</a>
         </div>
       </div>
     </section>

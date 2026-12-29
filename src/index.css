@@ -8,19 +8,19 @@
     @apply bg-board text-silk font-sans antialiased;
     font-size: 17px;
     line-height: 1.6;
-    --trace: #1f5a48;
-    --pad: #e6b94f;
+    --trace: #27272a;
+    --pad: #c4b5fd;
   }
   h1, h2, h3 { @apply font-display; }
-  ::selection { background: #e6b94f; color: #08201a; }
+  ::selection { background: #c4b5fd; color: #09090b; }
   [id] { scroll-margin-top: 5rem; }
-  :focus-visible { outline: 2px solid #e6b94f; outline-offset: 3px; border-radius: 4px; }
+  :focus-visible { outline: 2px solid #c4b5fd; outline-offset: 3px; border-radius: 4px; }
   a { text-underline-offset: 4px; }
 }
 
 @layer components {
   .page { @apply max-w-page mx-auto px-5 sm:px-8; }
-  .link { @apply text-silk underline decoration-pad/50 decoration-2 hover:decoration-pad transition-colors; }
+  .link { @apply text-silk underline decoration-silk/25 decoration-1 hover:decoration-silk transition-colors; }
 }
 
 @media (prefers-reduced-motion: reduce) {
