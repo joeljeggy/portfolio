@@ -1,22 +1,16 @@
-import React, { useState } from 'react';
-import { ExternalLink, Github, CodeXml, ArrowUpRight, Sparkles } from 'lucide-react';
+import React from 'react';
+import { ExternalLink, Github, CodeXml, ArrowUpRight, ArrowRight } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
 
 export default function ProjectsSection({ onSelectProject }) {
-  const [activeCategory, setActiveCategory] = useState('All');
-
-  const categories = ['All', 'AI & ML', 'Embedded & IoT', 'Computer Vision & AI', 'Hardware & Cloud'];
-
-  const filteredProjects = activeCategory === 'All'
-    ? portfolioData.projects
-    : portfolioData.projects.filter(p => p.category === activeCategory);
+  const projects = portfolioData.projects;
 
   return (
-    <section id="projects" className="py-20 relative">
+    <section className="py-20 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+        <div className="mb-10">
           <div className="space-y-2 text-left">
             <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-zinc-400">
               <CodeXml className="w-3.5 h-3.5 text-white" />
@@ -25,39 +19,36 @@ export default function ProjectsSection({ onSelectProject }) {
             <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
               Featured Projects
             </h2>
-          </div>
-
-          {/* Category Filter Tabs */}
-          <div className="flex flex-wrap items-center gap-1.5 bg-zinc-900/80 p-1.5 rounded-lg border border-zinc-800 backdrop-blur-md">
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setActiveCategory(cat)}
-                className={`px-3 py-1.5 rounded-md text-xs font-medium transition-all ${
-                  activeCategory === cat
-                    ? 'bg-white text-black font-bold shadow-sm'
-                    : 'text-zinc-400 hover:text-white'
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
+            <p className="text-sm text-zinc-400 max-w-2xl">
+              Selected work across AI, embedded systems and the web. Open a project for the problem, the approach and the design decisions behind it.
+            </p>
           </div>
         </div>
 
         {/* Projects Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {filteredProjects.map((project) => (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+          {projects.map((project) => (
             <div
               key={project.id}
+              role="button"
+              tabIndex={0}
+              aria-label={`Open ${project.title} details`}
               onClick={() => onSelectProject(project)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  onSelectProject(project);
+                }
+              }}
               className="glass-panel rounded-xl overflow-hidden flex flex-col justify-between group border border-zinc-800 bg-zinc-950/40 text-left cursor-pointer transition-colors hover:border-zinc-700"
             >
               {/* Image Container */}
               <div className="relative h-56 overflow-hidden bg-zinc-900">
                 <img
                   src={project.image}
-                  alt={project.title}
+                  alt={`${project.title} preview`}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity duration-300"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-transparent to-transparent opacity-90" />
@@ -75,7 +66,7 @@ export default function ProjectsSection({ onSelectProject }) {
                     <span>{project.title}</span>
                     <ArrowUpRight className="w-5 h-5 opacity-0 group-hover:opacity-100 transition-opacity text-white" />
                   </h3>
-                  <p className="text-xs text-zinc-400 line-clamp-2 leading-relaxed">
+                  <p className="text-sm text-zinc-400 line-clamp-2 leading-relaxed">
                     {project.subtitle}
                   </p>
                 </div>
@@ -88,7 +79,7 @@ export default function ProjectsSection({ onSelectProject }) {
                         key={mIdx}
                         className="text-[10px] font-mono text-zinc-300 bg-zinc-900 px-2.5 py-1 rounded-md border border-zinc-800"
                       >
-                        ⚡ {metric}
+                        {metric}
                       </span>
                     ))}
                   </div>
@@ -108,8 +99,9 @@ export default function ProjectsSection({ onSelectProject }) {
 
                 {/* Card Footer Actions */}
                 <div className="pt-4 border-t border-zinc-800 flex items-center justify-between">
-                  <span className="text-xs font-semibold text-white flex items-center gap-1.5">
-                    
+                  <span className="text-xs font-semibold text-zinc-300 group-hover:text-white flex items-center gap-1.5 transition-colors">
+                    View details
+                    <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
                   </span>
 
                   <div className="flex items-center gap-3 text-zinc-400">
@@ -121,6 +113,7 @@ export default function ProjectsSection({ onSelectProject }) {
                         onClick={(e) => e.stopPropagation()}
                         className="hover:text-white transition-colors"
                         title="GitHub Repository"
+                        aria-label={`${project.title} on GitHub`}
                       >
                         <Github className="w-4 h-4" />
                       </a>
@@ -133,6 +126,7 @@ export default function ProjectsSection({ onSelectProject }) {
                         onClick={(e) => e.stopPropagation()}
                         className="hover:text-white transition-colors"
                         title="Live Demo"
+                        aria-label={`${project.title} live demo`}
                       >
                         <ExternalLink className="w-4 h-4 text-white" />
                       </a>

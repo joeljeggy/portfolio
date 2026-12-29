@@ -8,10 +8,10 @@ export default function Footer() {
   useEffect(() => {
     const updateClock = () => {
       const now = new Date();
-      setTime(now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }));
+      setTime(now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kolkata' }));
     };
     updateClock();
-    const timer = setInterval(updateClock, 1000);
+    const timer = setInterval(updateClock, 30000);
     return () => clearInterval(timer);
   }, []);
 
@@ -26,19 +26,20 @@ export default function Footer() {
         {/* Left: Brand & Copy */}
         <div className="flex items-center gap-2.5 text-zinc-300">
           <Code2 className="w-4 h-4 text-white" />
-          <span>© {new Date().getFullYear()} {portfolioData.personal.name}. All rights reserved.</span>
+          <span>© {new Date().getFullYear()} {portfolioData.personal.name}</span>
         </div>
 
         {/* Right: Live Clock & Back to Top */}
         <div className="flex items-center gap-4">
-          <span className="text-zinc-300 bg-zinc-900 px-3 py-1 rounded-md border border-zinc-800">
-            LOC: {time || '12:00:00 PM'}
+          <span className="text-zinc-300 bg-zinc-900 px-3 py-1 rounded-md border border-zinc-800" title="My local time">
+            Kerala, India · {time} IST
           </span>
 
           <button
             onClick={scrollToTop}
             className="p-2 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white hover:border-zinc-600 transition-colors"
-            title="Scroll to Top"
+            title="Back to top"
+            aria-label="Back to top"
           >
             <ArrowUp className="w-4 h-4" />
           </button>

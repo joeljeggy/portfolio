@@ -14,7 +14,7 @@ export default function SkillsView() {
   ];
 
   return (
-    <section id="skills" className="py-16 relative text-left">
+    <section className="py-16 relative text-left">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         
         {/* Section Header */}

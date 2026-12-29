@@ -1,10 +1,11 @@
 import React from 'react';
 import { ArrowRight, Github, Linkedin, Code2, Mail, Terminal } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
+import { shortcutLabel } from '../utils/platform';
 
 export default function HeroSection({ onOpenTerminal, onNavigate }) {
   return (
-    <section className="relative min-h-screen flex flex-col justify-center text-left">
+    <section className="relative min-h-[100svh] flex flex-col justify-end lg:justify-center pb-16 pt-28 lg:py-0 text-left">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
 
         {/*
@@ -30,21 +31,16 @@ export default function HeroSection({ onOpenTerminal, onNavigate }) {
 
             {/* Name & Title */}
             <div className="space-y-2">
-              <h1 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
+              <h1 className="text-4xl sm:text-6xl font-extrabold text-white tracking-tight">
                 {portfolioData.personal.name}
               </h1>
-              <div className="text-base sm:text-xl font-mono text-zinc-400 font-semibold">
+              <p className="text-base sm:text-xl font-mono text-zinc-400 font-semibold">
                 {portfolioData.personal.title}
-              </div>
+              </p>
             </div>
 
-            {/* Core Mission Headline */}
-            <p className="text-base sm:text-lg text-zinc-200 font-sans leading-relaxed">
-              {portfolioData.personal.headline}
-            </p>
-
             {/* Bio Summary */}
-            <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed max-w-xl">
+            <p className="text-sm sm:text-base text-zinc-300 leading-relaxed max-w-xl">
               {portfolioData.personal.bio}
             </p>
 
@@ -66,6 +62,7 @@ export default function HeroSection({ onOpenTerminal, onNavigate }) {
                   rel="noreferrer"
                   className="gsap-magnetic p-2.5 rounded-lg bg-zinc-900/90 hover:bg-zinc-800 text-zinc-300 hover:text-white border border-zinc-800 backdrop-blur-md transition-all"
                   title="GitHub Profile"
+                  aria-label="GitHub Profile"
                 >
                   <Github className="w-4 h-4" />
                 </a>
@@ -76,6 +73,7 @@ export default function HeroSection({ onOpenTerminal, onNavigate }) {
                   rel="noreferrer"
                   className="gsap-magnetic p-2.5 rounded-lg bg-zinc-900/90 hover:bg-zinc-800 text-zinc-300 hover:text-white border border-zinc-800 backdrop-blur-md transition-all"
                   title="LinkedIn Profile"
+                  aria-label="LinkedIn Profile"
                 >
                   <Linkedin className="w-4 h-4" />
                 </a>
@@ -86,25 +84,28 @@ export default function HeroSection({ onOpenTerminal, onNavigate }) {
                   rel="noreferrer"
                   className="gsap-magnetic p-2.5 rounded-lg bg-zinc-900/90 hover:bg-zinc-800 text-zinc-300 hover:text-white border border-zinc-800 backdrop-blur-md transition-all"
                   title="LeetCode Profile"
+                  aria-label="LeetCode Profile"
                 >
-                  <Code2 className="w-4 h-4 text-zinc-400 group-hover:text-white" />
+                  <Code2 className="w-4 h-4" />
                 </a>
 
                 <a
                   href={`mailto:${portfolioData.personal.email}`}
                   className="gsap-magnetic p-2.5 rounded-lg bg-zinc-900/90 hover:bg-zinc-800 text-zinc-300 hover:text-white border border-zinc-800 backdrop-blur-md transition-all"
                   title="Send Email"
+                  aria-label="Send Email"
                 >
                   <Mail className="w-4 h-4" />
                 </a>
 
                 <button
                   onClick={onOpenTerminal}
-                  className="gsap-magnetic p-2.5 rounded-lg bg-zinc-900/80 hover:bg-zinc-800 text-zinc-400 hover:text-white border border-zinc-800 backdrop-blur-md transition-all flex items-center gap-1.5 text-xs font-mono"
-                  title="Command CLI (Cmd + K)"
+                  className="gsap-magnetic hidden md:flex p-2.5 rounded-lg bg-zinc-900/80 hover:bg-zinc-800 text-zinc-400 hover:text-white border border-zinc-800 backdrop-blur-md transition-all items-center gap-1.5 text-xs font-mono"
+                  title={`Open terminal (${shortcutLabel})`}
+                  aria-label="Open terminal"
                 >
                   <Terminal className="w-4 h-4" />
-                  <span className="text-[11px]">Cmd+K</span>
+                  <span className="text-[11px]">{shortcutLabel}</span>
                 </button>
               </div>
             </div>

@@ -109,7 +109,7 @@ export default function App() {
         {activeView === 'project-detail' ? (
           <ProjectDetailView
             project={activeProject}
-            onBack={() => handleNavigate('home')}
+            onBack={() => handleNavigate('projects')}
           />
         ) : (
           <div className="space-y-4">

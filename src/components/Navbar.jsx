@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Terminal, Menu, X, CodeXml } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
+import { shortcutLabel } from '../utils/platform';
 
 export default function Navbar({ activeView, onNavigate, onOpenTerminal }) {
   const [scrolled, setScrolled] = useState(false);
@@ -10,7 +11,7 @@ export default function Navbar({ activeView, onNavigate, onOpenTerminal }) {
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
     };
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -65,10 +66,10 @@ export default function Navbar({ activeView, onNavigate, onOpenTerminal }) {
           <button
             onClick={onOpenTerminal}
             className="flex items-center gap-1.5 text-xs font-mono text-zinc-300 hover:text-white bg-zinc-900 px-3 py-1.5 rounded-lg border border-zinc-800 hover:border-zinc-700 transition-all"
-            title="Command Terminal"
+            title={`Open terminal (${shortcutLabel})`}
           >
             <Terminal className="w-3.5 h-3.5 text-zinc-400" />
-            <span>Cmd + K</span>
+            <span>{shortcutLabel}</span>
           </button>
           <button
             onClick={() => onNavigate('contact')}
@@ -82,6 +83,8 @@ export default function Navbar({ activeView, onNavigate, onOpenTerminal }) {
         <div className="flex items-center gap-2 md:hidden">
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={mobileMenuOpen}
             className="p-2 text-zinc-400 hover:text-white bg-zinc-900 rounded-lg border border-zinc-800"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -100,7 +103,9 @@ export default function Navbar({ activeView, onNavigate, onOpenTerminal }) {
                 onNavigate(link.view);
                 setMobileMenuOpen(false);
               }}
-              className="block w-full text-left px-3 py-2 text-sm font-medium text-zinc-300 hover:text-white hover:bg-zinc-900 rounded-md"
+              className={`block w-full text-left px-3 py-2.5 text-sm font-medium rounded-md ${
+                activeView === link.view ? 'bg-zinc-900 text-white' : 'text-zinc-300 hover:text-white hover:bg-zinc-900'
+              }`}
             >
               {link.name}
             </button>

@@ -4,7 +4,7 @@ import { portfolioData } from '../data/portfolioData';
 
 export default function EducationSection() {
   return (
-    <section id="education" className="py-16 relative text-left">
+    <section className="py-16 relative text-left">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         
         {/* Section Header */}

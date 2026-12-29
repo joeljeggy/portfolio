@@ -35,11 +35,12 @@ export default function WireframeBackground() {
           y: height / 2
         };
       }
-      // Below lg breakpoint: single column, solar system centred in viewport
-      // with a slight right offset so it doesn't fully obscure the text
+      // Below lg breakpoint: single column. The hero text sits in the lower
+      // part of the screen, so draw the solar system in the open space above it
+      // instead of behind the text.
       return {
-        x: width * 0.68,
-        y: height * 0.45
+        x: width * 0.5,
+        y: height * 0.26
       };
     };
 
@@ -350,7 +351,7 @@ export default function WireframeBackground() {
   return (
     <canvas
       ref={canvasRef}
-      className="fixed inset-0 pointer-events-none z-0 opacity-85"
+      className="fixed inset-0 pointer-events-none z-0 opacity-60 lg:opacity-85"
     />
   );
 }
