@@ -95,7 +95,7 @@ export default function Navbar({ activeView, onNavigate, onOpenTerminal }) {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden glass-panel border-b border-zinc-800 px-4 pt-3 pb-6 mt-3 space-y-2 text-left bg-[#0a0a0a]">
+        <nav className="md:hidden border-y border-zinc-800 px-4 pt-3 pb-5 mt-3 space-y-1 text-left bg-[#0a0a0a]/95 backdrop-blur-md shadow-2xl">
           {navLinks.map((link) => (
             <button
               key={link.view}
@@ -110,7 +110,7 @@ export default function Navbar({ activeView, onNavigate, onOpenTerminal }) {
               {link.name}
             </button>
           ))}
-        </div>
+        </nav>
       )}
     </header>
   );

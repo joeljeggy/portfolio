@@ -33,19 +33,19 @@ export default function ContactSection() {
   };
 
   return (
-    <section className="py-20 relative text-left">
+    <section className="py-14 sm:py-20 relative text-left">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start">
           
           {/* Left Column: Direct Info & Copy Email */}
-          <div className="space-y-8">
+          <div className="space-y-6 sm:space-y-8">
             <div className="space-y-3">
               <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-zinc-400 bg-zinc-900 px-3 py-1 rounded-full border border-zinc-800">
                 <MessageSquare className="w-3.5 h-3.5 text-white" />
                 <span>Get In Touch</span>
               </div>
-              <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
+              <h2 className="text-4xl sm:text-5xl font-extrabold text-white tracking-tight">
                 Let's talk
               </h2>
               <p className="text-zinc-400 text-sm sm:text-base leading-relaxed max-w-lg">
@@ -54,7 +54,7 @@ export default function ContactSection() {
             </div>
 
             {/* Direct Contact Card */}
-            <div className="glass-panel p-6 rounded-xl space-y-4 border border-zinc-800 bg-zinc-950/60">
+            <div className="glass-panel p-5 sm:p-6 rounded-xl space-y-4 border border-zinc-800 bg-zinc-950/60">
               <span className="text-xs font-mono text-zinc-400 uppercase tracking-wider">Contact details</span>
               
               <div className="flex flex-wrap items-center justify-between gap-3 bg-zinc-900 p-3.5 rounded-lg border border-zinc-800">
@@ -81,7 +81,7 @@ export default function ContactSection() {
           </div>
 
           {/* Right Column: Contact Form */}
-          <div className="glass-panel p-6 sm:p-8 rounded-xl border border-zinc-800 bg-zinc-950/80 shadow-2xl relative">
+          <div className="glass-panel p-5 sm:p-8 rounded-xl border border-zinc-800 bg-zinc-950/80 shadow-2xl relative">
             
             {submitted ? (
               <div className="py-12 text-center space-y-4 animate-fadeIn">
@@ -107,7 +107,7 @@ export default function ContactSection() {
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     placeholder="Alex Morgan"
-                    className="w-full px-4 py-3 rounded-lg glass-input text-sm"
+                    className="w-full px-4 py-3 rounded-lg glass-input text-base sm:text-sm"
                   />
                 </div>
 
@@ -120,7 +120,7 @@ export default function ContactSection() {
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     placeholder="alex@company.com"
-                    className="w-full px-4 py-3 rounded-lg glass-input text-sm"
+                    className="w-full px-4 py-3 rounded-lg glass-input text-base sm:text-sm"
                   />
                 </div>
 
@@ -133,7 +133,7 @@ export default function ContactSection() {
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     placeholder="What would you like to talk about?"
-                    className="w-full px-4 py-3 rounded-lg glass-input text-sm"
+                    className="w-full px-4 py-3 rounded-lg glass-input text-base sm:text-sm"
                   />
                 </div>
 

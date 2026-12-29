@@ -6,11 +6,11 @@ export default function ProjectsSection({ onSelectProject }) {
   const projects = portfolioData.projects;
 
   return (
-    <section className="py-20 relative">
+    <section className="py-14 sm:py-20 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="mb-10">
+        <div className="mb-8 sm:mb-10">
           <div className="space-y-2 text-left">
             <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-zinc-400">
               <CodeXml className="w-3.5 h-3.5 text-white" />
@@ -43,7 +43,7 @@ export default function ProjectsSection({ onSelectProject }) {
               className="glass-panel rounded-xl overflow-hidden flex flex-col justify-between group border border-zinc-800 bg-zinc-950/40 text-left cursor-pointer transition-colors hover:border-zinc-700"
             >
               {/* Image Container */}
-              <div className="relative h-56 overflow-hidden bg-zinc-900">
+              <div className="relative h-44 sm:h-56 overflow-hidden bg-zinc-900">
                 <img
                   src={project.image}
                   alt={`${project.title} preview`}
@@ -52,16 +52,14 @@ export default function ProjectsSection({ onSelectProject }) {
                   className="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity duration-300"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-transparent to-transparent opacity-90" />
-                
-                {/* Category Badge */}
-                <span className="absolute top-4 left-4 text-[11px] font-mono font-semibold px-3 py-1 rounded-md bg-[#0a0a0a]/90 backdrop-blur-md text-zinc-300 border border-zinc-800">
-                  {project.category}
-                </span>
               </div>
 
               {/* Content Body */}
-              <div className="p-6 space-y-4 flex-1 flex flex-col justify-between">
+              <div className="p-5 sm:p-6 space-y-4 flex-1 flex flex-col justify-between">
                 <div className="space-y-2">
+                  <span className="block text-[11px] font-mono uppercase tracking-wider text-zinc-500">
+                    {project.category}
+                  </span>
                   <h3 className="text-xl font-bold text-white group-hover:text-zinc-200 transition-colors flex items-center justify-between">
                     <span>{project.title}</span>
                     <ArrowUpRight className="w-5 h-5 opacity-0 group-hover:opacity-100 transition-opacity text-white" />

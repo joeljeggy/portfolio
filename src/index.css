@@ -49,6 +49,10 @@
   transition: all 0.2s ease;
 }
 
+.glass-input::placeholder {
+  color: #52525b;
+}
+
 .glass-input:focus {
   outline: none;
   border-color: #ffffff;

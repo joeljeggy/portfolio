@@ -59,7 +59,7 @@ export default function WireframeBackground() {
       targetScroll = window.scrollY;
     };
 
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
 
     // Direct Mouse Tilt Easing
     let rotX = 0.65;
@@ -204,7 +204,9 @@ export default function WireframeBackground() {
       currentScroll += (targetScroll - currentScroll) * 0.08;
 
       // Extended Fade Range (fades out later over 1.25x viewport height)
-      const maxScrollDist = Math.max(1, height * 1.25);
+      // On phones the content scrolls over the canvas, so fade it out sooner
+      const isNarrow = width < 1024;
+      const maxScrollDist = Math.max(1, height * (isNarrow ? 0.6 : 1.25));
       const scrollRatio = Math.min(currentScroll / maxScrollDist, 1.0);
       const fadeOpacity = Math.max(0, 1.0 - scrollRatio);
 
@@ -224,7 +226,7 @@ export default function WireframeBackground() {
       const sunPulseScale = 1 + Math.sin(sunPulseAngle) * 0.05;
 
       // CAPPED ZOOM SCALE (Max 1.8x)
-      const zoomFactor = 1.0 + scrollRatio * 2;
+      const zoomFactor = 1.0 + scrollRatio * (isNarrow ? 0.6 : 2);
 
       // Use layout-aware centre so the solar system tracks the CSS grid's right column
       const systemCenter = getSolarCenter();
